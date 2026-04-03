@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPONT</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">IPONT</div>
+        <div class="nav-controls">
+            <input type="text" placeholder="Пошук...">
+            <button onclick="document.getElementById('authModal').style.display='flex'">Увійти</button>
+            <div>
+                <button onclick="toggleCart()"> Кошик</button>
+                <div id="cartPanel" class="cart-panel">Тут будуть ваші товари...</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Новини компанії</h2>
+        <div class="news-section">
+            <ul class="news-list" id="newsList"></ul>
+            <div class="news-content" id="newsDisplay">
+                <h3 style="margin-top:0; color:#868e96;">Оберіть новину зліва для перегляду</h3>
+            </div>
+        </div>
+
+        <h2>Каталог товарів</h2>
+        <div class="filters">
+            <label>Категорія:
+                <select id="categoryFilter">
+                    <option value="all">Усі</option>
+                    <option value="laptop">Ноутбуки</option>
+                    <option value="phone">Смартфони</option>
+                    <option value="accessories">Аксесуари</option>
+                </select>
+            </label>
+            <label>Сортувати за:
+                <select id="sortSelect">
+                    <option value="name">Назвою</option>
+                    <option value="priceAsc">Ціною (зростання)</option>
+                    <option value="priceDesc">Ціною (спадання)</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+        
+        <div class="load-more-container">
+            <button id="loadMoreBtn">Показати більше</button>
+        </div>
+        
+        <div class="spacer"></div>
+    </div>
+
+    <div id="authModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="margin-top:0;">Вхід до кабінету</h2>
+            <input type="text" placeholder="Логін">
+            <input type="password" placeholder="Пароль">
+            <button onclick="document.getElementById('authModal').style.display='none'" style="width:100%; margin-top:10px;">Авторизуватись</button>
+            <p style="margin-top:15px; font-size:0.9rem; color:#6c757d; cursor:pointer;" onclick="document.getElementById('authModal').style.display='none'">Скасувати</p>
+        </div>
+    </div>
+
+    <div id="adModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 class="ad-title">Спеціальна пропозиція!</h2>
+            <p style="font-size:1.1rem; margin-bottom:25px;">Тільки сьогодні знижка <strong>50%</strong> на всі аксесуари!</p>
+            <button id="closeAdBtn" disabled>Закрити (<span id="adTimer">5</span>)</button>
+        </div>
+    </div>
+
+    <div id="subBanner" class="subscription-banner">
+        Отримуйте першими інформацію про знижки та акції! 
+        <button onclick="handleSubscription(true)">Підписатися</button>
+        <button onclick="handleSubscription(false)">Ні, дякую</button>
+    </div>
+
+    <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="display:none;">↑</button>
+
+</body>
+</html>
